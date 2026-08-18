@@ -1,18 +1,35 @@
 const express = require("express");
+const multer = require("multer");
+const path = require("path");
+
 const app = express();
 const port = 3000;
 
-// publicフォルダ内のCSSや画像を読み込めるようにする
 app.use(express.static("public"));
 
-// EJSをテンプレートエンジンとして設定する
 app.set("view engine", "ejs");
 
-// トップページへのGETリクエスト
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, "public/uploads");
+    },
+    filename: (req, file, cb) => {
+        const uniqueName = `${Date.now()}${path.extname(file.originalname)}`;
+        cb(null, uniqueName);
+    }
+});
+
+const upload = multer({ storage });
+
 app.get("/", (req, res) => {
     res.render("home");
 });
 
+app.post("/upload", upload.single("image"), (req, res) => {
+    console.log(req.file);
+    res.send("画像をアップロードできました！");
+});
+
 app.listen(port, () => {
-    console.log("サーバー起動しました");
+    console.log(`http://localhost:${port} で起動しました！`);
 });
