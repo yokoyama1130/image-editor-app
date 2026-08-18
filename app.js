@@ -10,8 +10,7 @@ app.set("view engine", "ejs");
 
 // トップページへのGETリクエスト
 app.get("/", (req, res) => {
-    res.send("こんにちは");
-    // res.render("home");
+    res.render("home");
 });
 
 app.listen(port, () => {
