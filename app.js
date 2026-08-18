@@ -26,8 +26,8 @@ app.get("/", (req, res) => {
 });
 
 app.post("/upload", upload.single("image"), (req, res) => {
-    console.log(req.file);
-    res.send("画像をアップロードできました！");
+    const imagePath = `/uploads/${req.file.filename}`;
+    res.render("edit", { imagePath });
 });
 
 app.listen(port, () => {
